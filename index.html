@@ -38,7 +38,7 @@ body * { visibility: hidden; }
 <button type="button" onclick="toggleAuthMode('login')" id="btnAuthLogin" class="py-2.5 rounded-xl bg-white text-snoo-navy shadow-sm transition cursor-pointer">Sign In</button>
 <button type="button" onclick="toggleAuthMode('signup')" id="btnAuthSignup" class="py-2.5 rounded-xl text-slate-500 hover:text-slate-800 transition cursor-pointer">Sign Up</button></div><form id="formLogin" onsubmit="handleLogin(event)" class="space-y-4 text-xs"><div>
 <label class="gt-lbl">Email Address:</label>
-<input type="email" id="loginEmail" placeholder="e.g. minute2131@gmail.com" required class="w-full border border-slate-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-snoo-blue bg-slate-50 font-medium"></div><div><div class="flex justify-between items-center mb-1">
+<input type="email" id="loginEmail" placeholder="e.g. admin@gtchr.co.uk" required class="w-full border border-slate-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-snoo-blue bg-slate-50 font-medium"></div><div><div class="flex justify-between items-center mb-1">
 <label class="font-bold text-slate-700 text-[11px] uppercase">Password:</label><a href="#" onclick="openForgotPassword(); return false;" class="text-[10px] text-snoo-blue font-bold hover:underline">Forgot password?</a></div>
 <input type="password" id="loginPassword" placeholder="Enter your password" required class="w-full border border-slate-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-snoo-blue bg-slate-50 font-medium"></div>
 <div id="loginError" class="hidden bg-rose-50 border border-rose-200 text-rose-800 text-[11px] font-bold p-3 rounded-xl flex items-start gap-2"><i class="fa-solid fa-triangle-exclamation mt-0.5"></i><span id="loginErrorMsg"></span></div>
@@ -273,7 +273,7 @@ Compile Staff Statement (incl. 1% Leave)
 </div></div><div id="modal-privacy-policy" class="fixed inset-0 bg-slate-900/50 backdrop-blur-md z-[80] hidden flex items-center justify-center p-4 overflow-y-auto"><div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 border border-slate-100 text-xs max-h-[88vh] overflow-y-auto space-y-4">
 <div class="flex justify-between items-center pb-3 border-b border-slate-200"><div><h3 class="font-extrabold text-snoo-navy text-base"><i class="fa-solid fa-shield-halved text-snoo-blue mr-1.5"></i>Privacy Policy (UK GDPR)</h3><p class="text-[10px] text-slate-400 font-bold">GOLDEN TREE CARE LTD &bull; Last Updated: December 2026</p></div><button onclick="hideEl('modal-privacy-policy')" class="text-slate-400 hover:text-slate-700 text-xl cursor-pointer">&times;</button></div>
 <div class="space-y-3 text-slate-600 leading-relaxed">
-<div><h4 class="font-extrabold text-snoo-navy mb-0.5">1. Data Controller</h4><p><strong>GOLDEN TREE CARE LTD</strong> (Company No. 13219857), registered at 469A Romford Road, London, E7 8AB, is the Data Controller responsible for personal data processed through this HR &amp; Shift Logistics portal. For privacy enquiries or data requests, contact our Data Protection Lead via Management or at <strong>minute2131@gmail.com</strong>.</p></div>
+<div><h4 class="font-extrabold text-snoo-navy mb-0.5">1. Data Controller</h4><p><strong>GOLDEN TREE CARE LTD</strong> (Company No. 13219857), registered at 469A Romford Road, London, E7 8AB, is the Data Controller responsible for personal data processed through this HR &amp; Shift Logistics portal. For privacy enquiries or data requests, contact our Data Protection Lead via Management or at <strong>admin@gtchr.co.uk</strong>.</p></div>
 <div><h4 class="font-extrabold text-snoo-navy mb-0.5">2. Personal Data We Collect</h4><ul class="list-disc pl-5 space-y-0.5"><li><strong>Staff &amp; Contractors:</strong> Full legal name, email address, telephone number, role, weekly work availability, shift assignments, clock-in/clock-out attendance logs, and pay/earnings records.</li><li><strong>Clients &amp; Facilities:</strong> Client/household name, service street address &amp; postcode, billing rates, and shift service history.</li></ul></div>
 <div><h4 class="font-extrabold text-snoo-navy mb-0.5">3. Lawful Bases for Processing (UK GDPR Art. 6)</h4><p>We process personal data strictly under: (a) <strong>Contract</strong> — to manage shift allocation, attendance verification, payroll statements, and client invoicing; (b) <strong>Legal Obligation</strong> — to maintain accurate UK employment, tax, and accounting records; and (c) <strong>Legitimate Interests</strong> — to maintain operational audit trails, prevent fraud, and secure our IT systems.</p></div>
 <div><h4 class="font-extrabold text-snoo-navy mb-0.5">4. Sub-Processors &amp; Security</h4><p>Data is transmitted over HTTPS/TLS and processed using trusted providers: <strong>Google Firebase</strong> (Authentication &amp; Realtime Database hosted in Europe-West1), <strong>Cloudflare Pages</strong> (web hosting &amp; encrypted server-side API functions), and <strong>EmailJS</strong> (transactional shift notifications). Passwords are never stored in our database; authentication is handled exclusively by Firebase Authentication with role-based database access rules.</p></div>
@@ -349,7 +349,8 @@ Compile Staff Statement (incl. 1% Leave)
 <script>
 const $id = id => document.getElementById(id), $qa = s => document.querySelectorAll(s), hideEl = id => $id(id)?.classList.add('hidden'), showEl = id => $id(id)?.classList.remove('hidden');
 const esc = v => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-const MASTER_ADMIN_EMAIL = "minute2131@gmail.com";
+const MASTER_ADMIN_EMAIL = "admin@gtchr.co.uk";
+const MASTER_ADMIN_EMAILS = ["admin@gtchr.co.uk", "minute2131@gmail.com"];
 const SYSTEM_PAYPAL_LINK = "https://paypal.me/ClementOssom";
 let fbApp = null, fbDb = null, fbAuth = null, loadedFbConfig = null, dbListenersAttached = false, isSigningUp = false;
 let users = [], clients = [], shifts = [];
@@ -405,7 +406,7 @@ const email = (authUser.email || '').toLowerCase();
 const snap = await fbDb.ref('users/' + uid).once('value');
 let profile = snap.val();
 if (!profile) {
-const isMaster = email === MASTER_ADMIN_EMAIL;
+const isMaster = MASTER_ADMIN_EMAILS.includes(email);
 profile = {
 id: uid, legacyId: isMaster ? 999 : null, name: isMaster ? "Enin IT Admin" : (authUser.displayName || email.split('@')[0]),
 email, phone: "", role: isMaster ? "it_admin" : "staff", title: isMaster ? "Super Admin (Owner)" : "Domestic Staff",
@@ -1272,7 +1273,7 @@ const dirTable = $id('itDirectoryTable');
 if (dirTable) {
 dirTable.innerHTML = activeUsers.map(u => {
 const uidEsc = esc(u.id);
-let actions = u.email === MASTER_ADMIN_EMAIL ? '<span class="text-slate-400 font-bold text-[11px]">Primary IT Admin</span>'
+let actions = MASTER_ADMIN_EMAILS.includes((u.email||'').toLowerCase()) ? '<span class="text-slate-400 font-bold text-[11px]">Primary IT Admin</span>'
 : ((u.role === 'it_admin' && !isIT) ? '<span class="text-slate-400 font-bold text-[11px]">Protected IT Admin</span>'
 : ((isIT || isManager || isConsultant) ? `<button onclick="openEditUser('${uidEsc}')" class="text-snoo-blue font-bold px-2 py-1 bg-snoo-blue/10 hover:bg-snoo-blue/20 rounded mr-1 cursor-pointer">Edit</button> <button onclick="deleteUser('${uidEsc}')" class="text-rose-600 font-bold px-2 py-1 bg-rose-50 hover:bg-rose-100 rounded cursor-pointer">Del</button>` : ''));
 const avail = u.availability && Array.isArray(u.availability.days) && u.availability.days.length > 0
@@ -1354,7 +1355,7 @@ showToast(`✓ Updated details for ${u.name}`, 'bg-emerald-50 text-emerald-800')
 function deleteUser(id) {
 const u = findUserById(id);
 if (!u) return;
-if (u.email === MASTER_ADMIN_EMAIL) return showToast("Cannot delete Master Admin", "bg-rose-50 text-rose-800");
+if (MASTER_ADMIN_EMAILS.includes((u.email||"").toLowerCase())) return showToast("Cannot delete Master Admin", "bg-rose-50 text-rose-800");
 if (u.role === 'it_admin' && currentUser.role !== 'it_admin') return showToast("Only IT Admin can delete an IT Admin account", "bg-rose-50 text-rose-800");
 if (currentUser && String(u.id) === String(currentUser.id)) return showToast("Cannot delete your own account while logged in", "bg-rose-50 text-rose-800");
 if (confirm(`Are you sure you want to permanently remove ${u.name}'s profile from the directory?`)) {
