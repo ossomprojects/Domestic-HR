@@ -1,0 +1,31 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "config": {
+      ".read": false,
+      ".write": false
+    },
+    "users": {
+      ".read": "auth != null && (auth.token.email == 'minute2131@gmail.com' || (root.child('users').child(auth.uid).child('status').val() == 'active' && (root.child('users').child(auth.uid).child('role').val() == 'it_admin' || root.child('users').child(auth.uid).child('role').val() == 'manager' || root.child('users').child(auth.uid).child('role').val() == 'consultant')))",
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || auth.token.email == 'minute2131@gmail.com' || (root.child('users').child(auth.uid).child('status').val() == 'active' && (root.child('users').child(auth.uid).child('role').val() == 'it_admin' || root.child('users').child(auth.uid).child('role').val() == 'manager' || root.child('users').child(auth.uid).child('role').val() == 'consultant')))",
+        ".write": "auth != null && (auth.token.email == 'minute2131@gmail.com' || (root.child('users').child(auth.uid).child('status').val() == 'active' && root.child('users').child(auth.uid).child('role').val() == 'it_admin') || (root.child('users').child(auth.uid).child('status').val() == 'active' && root.child('users').child(auth.uid).child('role').val() == 'manager' && data.child('role').val() != 'it_admin' && (!newData.exists() || newData.child('role').val() != 'it_admin')) || (root.child('users').child(auth.uid).child('status').val() == 'active' && root.child('users').child(auth.uid).child('role').val() == 'consultant' && (!data.exists() || data.child('role').val() == 'staff') && (!newData.exists() || newData.child('role').val() == 'staff')) || (auth.uid == $uid && !data.exists() && newData.child('status').val() == 'pending' && (newData.child('role').val() == 'staff' || newData.child('role').val() == 'manager' || newData.child('role').val() == 'consultant')))",
+        ".validate": "!newData.hasChild('password') && !newData.hasChild('resetToken')",
+        "availability": {
+          ".write": "auth != null && auth.uid == $uid && root.child('users').child(auth.uid).child('status').val() == 'active'"
+        }
+      }
+    },
+    "clients": {
+      ".read": "auth != null && (auth.token.email == 'minute2131@gmail.com' || root.child('users').child(auth.uid).child('status').val() == 'active')",
+      ".write": "auth != null && (auth.token.email == 'minute2131@gmail.com' || (root.child('users').child(auth.uid).child('status').val() == 'active' && (root.child('users').child(auth.uid).child('role').val() == 'it_admin' || root.child('users').child(auth.uid).child('role').val() == 'manager' || root.child('users').child(auth.uid).child('role').val() == 'consultant')))"
+    },
+    "shifts": {
+      ".read": "auth != null && (auth.token.email == 'minute2131@gmail.com' || root.child('users').child(auth.uid).child('status').val() == 'active')",
+      "$shiftId": {
+        ".write": "auth != null && (auth.token.email == 'minute2131@gmail.com' || (root.child('users').child(auth.uid).child('status').val() == 'active' && (root.child('users').child(auth.uid).child('role').val() == 'it_admin' || root.child('users').child(auth.uid).child('role').val() == 'manager' || root.child('users').child(auth.uid).child('role').val() == 'consultant')) || (root.child('users').child(auth.uid).child('status').val() == 'active' && data.exists() && newData.exists() && newData.child('pay').val() == data.child('pay').val() && newData.child('chargeRate').val() == data.child('chargeRate').val() && newData.child('paymentStatus').val() == data.child('paymentStatus').val() && newData.child('itPaymentStatus').val() == data.child('itPaymentStatus').val() && ((data.child('status').val() == 'open' && newData.child('status').val() == 'claimed' && newData.child('staffId').val() == auth.uid && newData.child('hours').val() == data.child('hours').val()) || ((data.child('staffId').val() == auth.uid || (root.child('users').child(auth.uid).child('legacyId').exists() && data.child('staffId').val() == root.child('users').child(auth.uid).child('legacyId').val())) && newData.child('staffId').val() == data.child('staffId').val()))))"
+      }
+    }
+  }
+}
